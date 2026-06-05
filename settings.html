@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات النظام</title>
+    <link rel="stylesheet" href="Styles/style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+           <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين</span></a></li>
+         </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2>⚙️ إعدادات النظام البرمجية</h2>
+        </div>
+
+        <div class="settings-container">
+            
+            <div class="settings-card">
+                <div class="settings-title">🎨 مظهر وواجهة المستخدم</div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>الوضع الداكن (Dark Mode)</h4>
+                        <p>تفعيل المظهر الليلي المريح للعين لحماية الشاشة وتقليل استهلاك الطاقة.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle" checked onchange="toggleSystemTheme()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="settings-title">🔒 إدارة الحساب والأمان</div>
+                
+                <div class="setting-row" style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+                    <div class="setting-info">
+                        <h4>تسجيل خروج مؤقت</h4>
+                        <p>إنهاء جلسة العمل الحالية على هذا المتصفح فوراً مع الاحتفاظ بكافة بياناتك وسجلاتك في النظام.</p>
+                    </div>
+                    <button class="btn" style="background-color: #4b5563;" onclick="temporaryLogout()">خروج مؤقت 🚪</button>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>حذف الحساب والبيانات نهائياً</h4>
+                        <p>إزالة بيانات اعتماد هذا الحساب بالتحديد وتطهير ملفك الشخصي نهائياً من مصفوفة النظام المحلية.</p>
+                    </div>
+                    <button class="btn" style="background-color: #dc2626;" onclick="permanentDeleteAccount()">حذف نهائي ⚠️</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="settings-title">💾 صيانة وقاعدة البيانات المحلية</div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>إعادة ضبط المصنع وتصفير الذاكرة</h4>
+                        <p>حذف جميع السجلات الحالية من متصفحك وإعادة تحميل البيانات الافتراضية الأولية.</p>
+                    </div>
+                    <button class="btn" style="background-color: #ef4444;" onclick="clearFullSystem()">تصفير البيانات 🗑️</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="settings-title">ℹ️ معلومات الاصدار</div>
+                <div style="font-size: 0.9rem; opacity: 0.8; line-height: 1.6;">
+                    <p><strong>اسم المنصة:</strong> نظام إدارة أسطول السيارات المتكامل</p>
+                    <p><strong>تقنيات الواجهة:</strong> HTML5 / CSS3 (Variables) / Vanilla JavaScript</p>
+                    <p><strong>حالة التخزين:</strong> LocalStorage النشطة</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    
+    <script src="./javascript/script.js"></script>
+    <script src="./javascript/dark-mode.js"></script>
+
+    
+</body>
+</html>

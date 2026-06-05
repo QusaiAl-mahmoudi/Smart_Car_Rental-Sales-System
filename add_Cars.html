@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة سيارة جديدة</title>
+   <link rel="stylesheet" href="./Styles/style.css">
+       <link rel="stylesheet" href="./Styles/car-fleet.css"> 
+     
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين وعقود التوريد</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2>تسجيل مركبة جديدة بالأسطول</h2>
+        </div>
+
+        <div class="form-container">
+            <form onsubmit="addCar(event)">
+                <div class="form-group">
+                    <label>اسم وماركة السيارة</label>
+                    <input type="text" id="car-title" class="form-control" required placeholder="مثال: تويوتا كامري">
+                </div>
+                <div class="form-group">
+                    <label>سنة الصنع (الموديل)</label>
+                    <input type="number" id="car-model" class="form-control" required placeholder="مثال: 2025" min="1900" max="2030">
+                </div>
+                <div class="form-group">
+                    <label>فئة ونوع السيارة</label>
+                    <input type="text" id="car-type" class="form-control" required placeholder="مثال: سيدان، SUV، عائلي">
+                </div>
+                <div class="form-group">
+                    <label>سعر السيارة ($)</label>
+                    <input type="number" id="car-price" class="form-control" required placeholder="أدخل القيمة المالية بالدولار">
+                </div>
+                <div class="form-group">
+                    <label>الكمية المتوفرة بالمخزن</label>
+                    <input type="number" id="car-quantity" class="form-control" required placeholder="أدخل عدد السيارات المتاحة" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>الحالة التشغيلية الفورية</label>
+                    <select id="car-status" class="form-control" required>
+                        <option value="available">متاحة للبيع أو التأجير</option>
+                        <option value="rented">مؤجرة للعملاء</option>
+                        <option value="maintenance">تحت الصيانة الفنية</option>
+                    </select>
+                </div>
+   
+
+                <div class="form-group">
+                    <label>رابط صورة حقيقية للسيارة (اختياري)</label>
+                    <input type="text" id="car-img" class="form-control" placeholder="انسخ رابط صورة حقيقية هنا، أو اترك الحقل فارغاً للصورة الافتراضية">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn">إدراج المركبة في الأسطول 💾</button>
+                    <button type="button" class="btn btn-secondary" onclick="location.href='cars-fleet.html'">إلغاء وعودة</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="./javascript/script.js"></script>
+</body>
+</html>

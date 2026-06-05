@@ -1,0 +1,59 @@
+ 
+        .form-container { 
+            background: var(--card-bg); 
+            border: 1px solid var(--border-color); 
+            padding: 30px; 
+            border-radius: 12px; 
+            max-width: 650px; 
+            margin: 20px auto; 
+        }
+        .form-group { 
+            margin-bottom: 18px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+        .form-control { 
+            padding: 11px; 
+            background: var(--bg-color); 
+            border: 1px solid var(--border-color); 
+            color: var(--text-color); 
+            border-radius: 8px; 
+            outline: none; 
+            width: 100%; /* تأمين ملء الحقل للحاوية بالكامل */
+            box-sizing: border-box;
+        }
+        .form-control[readonly] { 
+            background: rgba(255,255,255,0.05); 
+            color: #10b981; 
+            font-weight: bold; 
+            cursor: not-allowed; 
+            border-color: rgba(16, 185, 129, 0.3); 
+        }
+        .section-divider { 
+            margin: 20px 0 15px 0; 
+            padding-bottom: 5px; 
+            border-bottom: 1px dashed var(--border-color); 
+            color: var(--accent-color); 
+            font-weight: bold; 
+        }
+        
+        /* 📱 إصلاح وتأمين الحقول المالية لتصبح متجاوبة وذكية تماماً */
+        .math-row { 
+            display: flex;
+            flex-direction: column; /* الوضع الافتراضي للهواتف: الحقول تحت بعضها لمنع التراكب */
+            gap: 15px; 
+        }
+
+        /* 💻 للشاشات الكبيرة (أكبر من 600 بكسل): تعود الحقول بجانب بعضها بشكل فخم */
+        @media (min-width: 600px) {
+            .math-row {
+                flex-direction: row;
+            }
+            .math-row .form-group {
+                flex: 1; /* توزيع الحقلين بالتساوي */
+            }
+        }
+    
+
+

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة بيع وتأجير السيارات - الرئيسية</title>
+    <style>
+        /* --- نظام الألوان والمتغيرات (CSS Variables) --- */
+        :root[data-theme="dark"] {
+            --bg-primary: #121214;
+            --bg-sidebar: #1a1a1e;
+            --bg-card: #222227;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #2a2a30;
+        }
+
+        :root[data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-sidebar: #ffffff;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+        }
+
+        /* --- التنسيقات العامة --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- القائمة الجانبية اليمنى (Navbar) --- */
+        .sidebar {
+            width: 280 bounds;
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            z-index: 100;
+            padding: 20px 10px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .sidebar-menu li a:hover, .sidebar-menu li.active a {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        /* زر وضع الـ Dark Mode */
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: bold;
+            margin-top: auto;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* --- محتوى الصفحة الرئيسي (الجهة اليسرى) --- */
+        .main-content {
+            margin-right: 280px; /* مساحة مساوية لعرض الناف بار الجانبي */
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        /* قسم الهيرو (الترحيب) */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-grow: 1;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 1rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* تصميم السيارة الافتراضية باستخدام CSS لضمان عدم حدوث كسر للروابط الخارجية */
+        .car-vector {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        /* --- التذييل الخاص بالمشاركين (Footer) --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .contributors {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* تحسينات للشاشات الصغيرة */
+        @media (max-width: 992px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; border-left: none; border-bottom: 1px solid var(--border-color); }
+            .main-content { margin-right: 0; padding: 20px; }
+            .hero-section { flex-direction: column-reverse; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            footer { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M13 17H9"/></svg>
+            <span>محرك الإنتاجية</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="index.html">
+                    <span>🏠</span> الرئيسية
+                </a>
+            </li>
+            <li>
+                <a href="employees.html">
+                    <span>👥</span> عرض الموظفين
+                </a>
+            </li>
+            <li>
+                <a href="sales-contract.html">
+                    <span>📜</span> عقد البيع
+                </a>
+            </li>
+            <li>
+                <a href="purchase-contract.html">
+                    <span>✍️</span> عقد الشراء
+                </a>
+            </li>
+            <li>
+                <a href="cars-show.html">
+                    <span>🚗</span> عرض السيارات وأسعارها
+                </a>
+            </li>
+            <li>
+                <a href="maintenance.html">
+                    <span>🛠️</span> السيارات تحت الصيانة
+                </a>
+            </li>
+            <li>
+                <a href="suppliers.html">
+                    <span>🤝</span> الموردين وعقود التوريد
+                </a>
+            </li>
+            <li>
+                <a href="settings.html">
+                    <span>⚙️</span> الإعدادات
+                </a>
+            </li>
+        </ul>
+
+        <button class="theme-toggle-btn" id="themeToggle">
+            <span id="themeIcon">☀️</span> <span id="themeText">الوضع الفاتح</span>
+        </button>
+    </nav>
+
+    <main class="main-content">
+        
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>نظام الإدارة الذكي المتكامل لشركات <span>تأجير وبيع السيارات</span></h1>
+                <p>منصة برمجية متطورة مصممة خصيصاً لإدارة كافة العمليات التشغيلية للشركة؛ بدءاً من تنظيم أسطول السيارات ومتابعة حالتها الدورية، ووصولاً إلى أتمتة عقود البيع، الشراء، التوريد، وإدارة شؤون الموظفين بكفاءة ودقة عالية.</p>
+                <div class="hero-buttons">
+                    <a href="cars-show.html" class="btn btn-primary">استكشاف الأسطول الحالي</a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <svg class="car-vector" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 38C10 38 12 28 18 25C24 22 38 20 48 20C58 20 68 23 75 27C82 31 86 38 86 38H10Z" fill="var(--accent-color)" opacity="0.8"/>
+                    <path d="M5 36H90V46H5V36Z" fill="var(--text-main)" opacity="0.2"/>
+                    <circle cx="25" cy="46" r="8" fill="#111" stroke="var(--bg-sidebar)" stroke-width="2"/>
+                    <circle cx="70" cy="46" r="8" fill="#111" stroke="var(--bg-sidebar)" stroke-width="2"/>
+                    <circle cx="25" cy="46" r="3" fill="#fff"/>
+                    <circle cx="70" cy="46" r="3" fill="#fff"/>
+                </svg>
+            </div>
+        </section>
+
+        <footer>
+            <div>جميع الحقوق محفوظة © 2026</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span>المشاركون في العمل:</span>
+                <div class="contributors">
+                    <span>[اسم المشارك الأول]</span>
+                    <span>•</span>
+                    <span>[اسم المشارك الثاني]</span>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        
+    </script>
+</body>
+</html>

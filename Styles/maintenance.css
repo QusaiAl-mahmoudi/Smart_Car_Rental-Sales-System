@@ -1,0 +1,22 @@
+
+        /* وسم حالة الصيانة الخاص */
+        .maintenance-badge {
+            background-color: #f59e0b;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* كرت تنبيه ذكي في حال خلو جدول الصيانة */
+        .empty-alert {
+            padding: 30px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.1rem;
+        }
+    
+

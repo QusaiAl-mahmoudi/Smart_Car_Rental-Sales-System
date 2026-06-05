@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء عقد بيع مركبة</title>
+     <link rel="stylesheet" href="./Styles/style.css">
+     <link rel="stylesheet" href="./Styles/sales-contract.css">
+  
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+          <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+           </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2>تحرير عقد بيع مركبة جديد</h2>
+        </div>
+
+        <div class="form-container">
+            <form onsubmit="processSalesContract(event)">
+                
+                <h3 style="margin-bottom: 15px; color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">👤 بيانات المشتري</h3>
+                <div class="form-group">
+                    <label>اسم العميل الكامل</label>
+                    <input type="text" class="form-control" required placeholder="أدخل اسم العميل ثلاثي">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الهوية / الجواز</label>
+                        <input type="text" class="form-control" required placeholder="رقم وثيقة الإثبات">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" class="form-control" required placeholder="77xxxxxxx">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 20px; margin-bottom: 15px; color: var(--accent-color); border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">🏎️ تفاصيل المركبة والاتفاق</h3>
+                <div class="form-group">
+                    <label>السيارة المطلوبة للبيع</label>
+                    <select id="sale-car-select" class="form-control" required>
+                        <option value="">جاري تحميل أسطول المركبات المتاحة...</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>طريقة الدفع</label>
+                        <select class="form-control" required>
+                            <option value="cash">نقداً (Cash)</option>
+                            <option value="transfer">تحويل بنكي</option>
+                            <option value="check">شيك مقبول الدفع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ تحرير العقد</label>
+                        <input type="date" class="form-control" required value="2026-06-05">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn" style="background-color: #10b981;">توثيق واعتماد العقد 📜</button>
+                    <button type="button" class="btn style-btn" style="background-color: #64748b; color: white;" onclick="location.href='cars-fleet.html'">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="./javascript/script.js"></script>
+</body>
+</html>

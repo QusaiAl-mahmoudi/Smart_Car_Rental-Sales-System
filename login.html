@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام السيارات - تسجيل الدخول وإنشاء حساب</title>
+    <link rel="stylesheet" href="./Styles/login.css">
+ </head>
+<body>
+    <div class="auth-container">
+        
+        <div id="loginSection">
+            <div class="auth-header">
+                <h2>مرحباً بك مجدداً</h2>
+                <p>الرجاء إدخال بياناتك للوصول إلى لوحة التحكم</p>
+            </div>
+            
+            <div id="loginMessage" class="message-box"></div>
+
+            <div class="form-group">
+                <label for="loginEmail">البريد الإلكتروني</label>
+                <input type="email" id="loginEmail" placeholder="name@example.com" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="loginPassword">كلمة المرور</label>
+                <input type="password" id="loginPassword" placeholder="••••••••">
+            </div>
+            
+            <button class="btn-submit" onclick="handleLogin()">تسجيل الدخول</button>
+            
+            <div class="toggle-mode">
+                ليس لديك حساب؟ <span onclick="switchView('register')">إنشاء حساب جديد</span>
+            </div>
+        </div>
+
+        <div id="registerSection">
+            <div class="auth-header">
+                <h2>إنشاء حساب جديد</h2>
+                <p>قم بملء البيانات للانضمام إلى فريق إدارة النظام</p>
+            </div>
+
+            <div id="registerMessage" class="message-box"></div>
+
+            <div class="form-group">
+                <label for="regName">الاسم الكامل</label>
+                <input type="text" id="regName" placeholder="أدخل اسمك الثلاثي">
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">البريد الإلكتروني</label>
+                <input type="email" id="regEmail" placeholder="name@example.com" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">كلمة المرور</label>
+                <input type="password" id="regPassword" placeholder="••••••••">
+            </div>
+
+            <button class="btn-submit" onclick="handleRegister()">تأكيد التسجيل وحفظ البيانات</button>
+            
+            <div class="toggle-mode">
+                لديك حساب بالفعل؟ <span onclick="switchView('login')">تسجيل الدخول</span>
+            </div>
+        </div>
+    </div>
+      <script src="./javascript/script.js"></script>
+</body>
+</html>

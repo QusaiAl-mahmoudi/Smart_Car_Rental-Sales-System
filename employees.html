@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الموظفين - نظام السيارات</title>
+       <link rel="stylesheet" href="./Styles/style.css">
+    
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+           <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        
+        <div class="page-header">
+    <h2>إدارة شؤون الموظفين</h2>
+    
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; width: auto;">
+        <div style="display: flex; gap: 5px; background: var(--card-bg); padding: 5px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <input type="number" id="delete-by-id-input" placeholder="الرقم التسلسلي (مثال: 101)" 
+                   style="padding: 8px; background: transparent; border: none; color: var(--text-color); outline: none; width: 180px; font-size: 0.9rem;">
+            <button class="btn" style="background-color: #ef4444; padding: 8px 15px; font-size: 0.9rem;" onclick="deleteEmployeeByIdInput()">حذف بالأيدي 🗑️</button>
+        </div>
+        
+        <button class="btn" onclick="location.href='addemp.html'">+ إضافة موظف جديد</button>
+    </div>
+</div>
+
+    <div class="stats-container">
+    <div class="stat-card">
+        <h3>إجمالي الموظفين</h3>
+        <p id="total-emp">0</p>
+    </div>
+    <div class="stat-card">
+        <h3>قسم المبيعات والتأجير</h3>
+        <p id="sales-count">0</p>
+    </div>
+    <div class="stat-card">
+        <h3>فنيين ومهندسين الصيانة</h3>
+        <p id="maint-count">0</p>
+    </div>
+        <div class="stat-card">
+            <h3>الإداريين</h3>
+            <p id="admin-count">0</p>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>الرقم الوظيفي</th>
+                <th>اسم الموظف</th>
+                <th>المسمى الوظيفي</th>
+                <th>القسم</th>
+                <th>رقم الهاتف</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody id="employees-table-body">
+            </tbody>
+    </table>
+</div>
+
+    </main>
+
+
+    <script src="./javascript/script.js"></script>
+
+</body>
+</html>

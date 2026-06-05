@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الصيانة والدعم الفني</title>
+     <link rel="stylesheet" href="./Styles/style.css">
+     <link rel="stylesheet" href="./Styles/maintenance.css">
+    
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+         <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+          </ul>
+    </nav>
+
+    <main class="main-content">
+        
+        <div class="page-header">
+            <h2>المركبات تحت الصيانة الفورية</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn" onclick="location.href='cars-fleet.html'">عرض كل الأسطول 🚗</button>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>سيارات قيد الفحص والإصلاح</h3>
+                <p id="maint-total-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>الفنيين المناوبين</h3>
+                <p>7 مهندسين</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>رقم المركبة</th>
+                        <th>الماركة والموديل</th>
+                        <th>الفئة</th>
+                        <th>حالة ورشة الصيانة</th>
+                        <th>الإجراءات الفنية</th>
+                    </tr>
+                </thead>
+                <tbody id="maintenance-table-body">
+                    </tbody>
+            </table>
+        </div>
+
+    </main>
+
+
+    <script src="./javascript/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الموردين</title>
+    <link rel="stylesheet" href="Styles/style.css">
+    <style>
+        .layout-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 25px; margin-top: 20px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 12px; }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 6px; }
+        .form-control { padding: 10px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); border-radius: 6px; outline: none; }
+        @media (max-width: 900px) { .layout-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+           <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="purchase-contract.html"><span class="icon">🔑</span><span class="text">عقد شراء</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+           </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2>🏢 إدارة جهات التوريد والشركات</h2>
+        </div>
+
+        <div class="layout-grid">
+            <!-- نموذج إضافة مورد جديد -->
+            <div class="card">
+                <h3 style="margin-top:0; color: var(--accent-color);">➕ تسجيل مورد جديد</h3>
+                <form id="add-supplier-form">
+                    <div class="form-group">
+                        <label>اسم الشركة / المصنع</label>
+                        <input type="text" id="sup-name" class="form-control" required placeholder="مثال: شركة تويوتا الإقليمية">
+                    </div>
+                    <div class="form-group">
+                        <label>مسؤول المبيعات</label>
+                        <input type="text" id="sup-contact" class="form-control" required placeholder="اسم الشخص المسؤول">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="sup-phone" class="form-control" required placeholder="01xxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="sup-email" class="form-control" required placeholder="name@company.com">
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%; font-weight: bold; background-color: var(--accent-color);">حفظ المورد في النظام 💾</button>
+                </form>
+            </div>
+
+            <!-- جدول عرض الموردين الحاليين -->
+            <div class="table-container" style="margin:0; padding:20px;">
+                <h3 style="margin-top:0; color: var(--accent-color);">📋 دليل الموردين المعتمدين</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الشركة</th>
+                            <th>المسؤول</th>
+                            <th>الهاتف</th>
+                            <th>البريد</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suppliers-table-body">
+                        <!-- تُحقن برمجياً -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="./javascript/script.js"></script>
+
+</body>
+</html>

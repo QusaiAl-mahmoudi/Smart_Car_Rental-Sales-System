@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقد شراء مركبة</title>
+    <link rel="stylesheet" href="./Styles/style.css">
+     <link rel="stylesheet" href="./Styles/purchase-contract.css">
+    
+</head>
+<body>
+
+    <nav class="sidebar">
+        <ul class="sidebar-menu">
+         <li><a href="index.html"><span class="icon">🏠</span><span class="text">الرئيسية</span></a></li>
+            <li><a href="employees.html"><span class="icon">👥</span><span class="text">الموظفين</span></a></li>
+            <li><a href="sales-contract.html"><span class="icon">📜</span><span class="text">عقد بيع</span></a></li>
+            <li><a href="rent-contract.html"><span class="icon">📝</span><span class="text">عقد تأجير</span></a></li>
+            <li><a href="cars-fleet.html"><span class="icon">🚗</span><span class="text">أسطول السيارات</span></a></li>
+            <li><a href="maintenance.html"><span class="icon">🔧</span><span class="text">الصيانة</span></a></li>
+            <li><a href="suppliers.html"><span class="icon">🏢</span><span class="text">الموردين</span></a></li>
+            <li><a href="settings.html"><span class="icon">⚙️</span><span class="text">الإعدادات</span></a></li>
+           </ul>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2>📜 تحرير وتوثيق عقد شراء جديد</h2>
+        </div>
+
+        <div class="form-container">
+            <form onsubmit="processPurchaseContract(event)">
+                <div class="form-group">
+                    <label>اختيار المورد المبرم معه العقد</label>
+                    <select id="purchase-supplier-select" class="form-control" required>
+                        <!-- يقرأ ديناميكياً -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>المركبة المستوردة</label>
+                    <select id="purchase-existing-car" class="form-control" required onchange="toggleNewCarFields()">
+                        <!-- يقرأ الأسطول الحالي -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>الكمية المشتراة لضخها في المخزن</label>
+                    <input type="number" id="purchase-quantity" class="form-control" required min="1" value="1">
+                </div>
+
+                <!-- 💰 الحقول المالية الذكية والجديدة غير القابلة للتعديل -->
+                <div class="math-row">
+                    <div class="form-group">
+                        <label>💵 سعر المركبة (بالحبة المفرداة)</label>
+                        <input type="text" id="purchase-unit-price" class="form-control" readonly value="$0">
+                    </div>
+                    <div class="form-group">
+                        <label>📊 إجمالي تكلفة العقد (الكمية × السعر)</label>
+                        <input type="text" id="purchase-total-price" class="form-control" readonly value="$0" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.4);">
+                    </div>
+                </div>
+
+                <!-- حقول الطراز الجديد تظهر فقط عند الاختيار المناسب -->
+                <div id="new-car-fields" style="display: none;">
+                    <div class="section-divider">🏎️ مواصفات الطراز الجديد المستورد</div>
+                    <div class="form-group">
+                        <label>الماركة والاسم الكامل</label>
+                        <input type="text" id="new-car-title" class="form-control" placeholder="مثال: هيونداي توسان">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>الموديل</label>
+                            <input type="number" id="new-car-model" class="form-control" placeholder="2026">
+                        </div>
+                        <div class="form-group">
+                            <label>الفئة والنوع</label>
+                            <input type="text" id="new-car-type" class="form-control" placeholder="كروس أوفر">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>السعر المحدد للبيع ($)</label>
+                        <!-- أضفنا حدث input هنا لتتفاعل دالة الحسابات فور كتابة السعر الجديد حياً -->
+                        <input type="number" id="new-car-price" class="form-control" placeholder="32000" oninput="updatePurchaseCalculations()">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="background-color: #10b981; width: 100%; font-weight: bold; margin-top: 15px;">
+                    توثيق العقد وتوريد المركبات 📥
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function toggleNewCarFields() {
+            const carSelect = document.getElementById("purchase-existing-car");
+            const fields = document.getElementById("new-car-fields");
+            if (carSelect && carSelect.value === "new") {
+                fields.style.display = "block";
+            } else if (fields) {
+                fields.style.display = "none";
+            }
+        }
+    </script>
+
+    <script src="./javascript/script.js"></script>
+</body>
+</html>
